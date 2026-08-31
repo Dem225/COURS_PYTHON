@@ -1,0 +1,97 @@
+```Gitignore
+# ============================================================
+# PYTHON
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnement virtuel
+venv/
+.venv/
+env/
+ENV/
+
+# Fichiers Python temporaires
+*.pyo
+*.pyd
+
+
+# ============================================================
+# DJANGO
+# ============================================================
+
+# Base de données locale
+db.sqlite3
+db.sqlite3-journal
+    
+# Fichiers statiques générés
+staticfiles/
+
+# Médias / fichiers uploadés
+media/
+
+# Logs
+*.log
+
+
+# ============================================================
+# VARIABLES D'ENVIRONNEMENT
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+
+# ============================================================
+# IDE / EDITEURS
+# ============================================================
+
+.vscode/
+.idea/
+
+# PyCharm
+*.iml
+
+# Jupyter
+.ipynb_checkpoints/
+
+
+# ============================================================
+# SYSTEME
+# ============================================================
+
+.DS_Store
+Thumbs.db
+
+# Dossier créé par macOS lors de certaines compressions
+__MACOSX/
+
+
+# ============================================================
+# VIDEOS DU COURS
+# ============================================================
+
+# Ne PAS envoyer les vidéos MP4 sur GitHub
+videos/**/*.mp4
+
+# Si tes vidéos sont ailleurs :
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+
+
+# ============================================================
+# FICHIERS TEMPORAIRES
+# ============================================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+```

@@ -1,0 +1,98 @@
+{% extends "cours/base.html" %}
+
+{% block title %}
+{{ video.stem }}
+{% endblock %}
+
+
+{% block content %}
+
+<a
+    href="{% url 'section' section %}"
+    class="back"
+>
+    ← Retour à la section
+</a>
+
+
+<!-- ========================================================
+     TITRE DE LA VIDÉO
+======================================================== -->
+
+<h2>
+    🎬 {{ video.stem }}
+</h2>
+
+
+<!-- ========================================================
+     LECTEUR VIDÉO
+======================================================== -->
+
+<video
+    controls
+    width="100%"
+    preload="metadata"
+>
+
+    <source
+        src="/videos/Udemy - Les bases d'un backend en python avec FastAPI et PostgreSQL (2025)/{{ section }}/{{ video.name }}"
+        type="video/mp4"
+    >
+
+    Votre navigateur ne supporte pas la lecture vidéo.
+
+</video>
+
+
+<!-- ========================================================
+     AUTRES VIDÉOS
+======================================================== -->
+
+<div class="playlist">
+
+    <h2>
+        📚 Vidéos de cette section
+    </h2>
+
+
+    {% for v in videos %}
+
+        {% if v.name == video_actuelle %}
+
+            <!-- Vidéo actuellement regardée -->
+
+            <div class="video actuelle">
+
+                ▶️ {{ v.stem }}
+
+                <span>
+                    En cours
+                </span>
+
+            </div>
+
+        {% else %}
+
+            <!-- Autre vidéo -->
+
+            <a
+                href="{% url 'video' section v.name %}"
+                class="video"
+            >
+                🎬 {{ v.stem }}
+            </a>
+
+        {% endif %}
+
+    {% empty %}
+
+        <p>
+            Aucune autre vidéo dans cette section.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+{% endblock %}

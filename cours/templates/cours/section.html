@@ -1,0 +1,36 @@
+{% extends "cours/base.html" %}
+
+{% block title %}
+{{ section }}
+{% endblock %}
+
+
+{% block content %}
+
+<a href="{% url 'accueil' %}" class="back">
+    ← Retour aux cours
+</a>
+
+<h2>
+    📁 {{ section }}
+</h2>
+
+
+{% for video in videos %}
+
+<a
+    class="video"
+    href="{% url 'video' section video.name %}"
+>
+    🎬 {{ video.stem }}
+</a>
+
+{% empty %}
+
+<p>
+    Aucune vidéo dans cette section.
+</p>
+
+{% endfor %}
+
+{% endblock %}
