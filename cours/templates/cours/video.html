@@ -28,19 +28,8 @@
      LECTEUR VIDÉO
 ======================================================== -->
 
-<video
-    controls
-    width="100%"
-    preload="metadata"
->
-
-    <source
-        src="/videos/Udemy - Les bases d'un backend en python avec FastAPI et PostgreSQL (2025)/{{ section }}/{{ video.name }}"
-        type="video/mp4"
-    >
-
-    Votre navigateur ne supporte pas la lecture vidéo.
-
+<video controls>
+    <source src="{% url 'stream_video' section_name=section video_name=video_actuelle %}" type="video/mp4">
 </video>
 
 
